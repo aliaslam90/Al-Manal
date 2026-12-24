@@ -91,13 +91,13 @@ const teamGrid = document.querySelector('#team-grid');
 if (teamGrid) teamGrid.innerHTML = doctors.map(d => `<article><img src="assets/${d[0]}" alt="${d[1]}"><h3>${d[1]}</h3></article>`).join('');
 
 const doctorProfiles = {
-  ihssan:{name:'Dr. Ihssan Tayseer',role:'G.P. Dentist',summary:'Please contact the clinic for profile details and appointment availability.',image:'assets/doctors/ihssan-profile.webp',experience:[],education:[],expertise:[]},
+  ihssan:{name:'Dr. Ihssan Tayseer',role:'G.P. Dentist',summary:'Please contact the clinic for profile details and appointment availability.',image:'assets/doctors/ihssan-portrait.webp',experience:[],education:[],expertise:[]},
   claude:{name:'Dr. Claude Istanbouli',role:'G.P. Dentist with Implant Privilege',summary:'Please contact the clinic for profile details and appointment availability.',image:null,experience:[],education:[],expertise:[]},
-  talaat:{name:'Dr. Talaat Al Qadi',role:'General Dentist',summary:'Dr. Talaat Al Qadi is a General Dentist with 31 years of experience across the UAE, Saudi Arabia, and Syria. He has extensive experience across general and restorative dental treatments.',image:'assets/doctors/talaat-profile.webp',experience:['31 years of clinical experience','Registered in the UAE, Saudi Arabia, and Syria'],education:[['Bachelor in Dentistry','Aleppo University']],expertise:['Tooth extractions','Crowns and fillings','Root canal treatments','General dental care']},
-  ghaeth:{name:'Dr. Gaith Helal',role:'General Dentist',summary:'Dr. Gaith Helal is a General Dentist with five years of experience in Syria and the UAE, with experience across cosmetic, restorative, and general dental care.',image:'assets/doctors/ghaeth-profile.webp',experience:['5 years of clinical experience','Experience in Syria and the UAE'],education:[['Bachelor of Dental Surgery','Damascus University']],expertise:['Cosmetic dentistry','Fillings','Crowns and bridges','General dental care']},
-  may:{name:'Dr. Mai Abdelraouf',role:'General Dentist',summary:'Dr. Mai Abdelraouf is a General Dentist with 20 years of experience in the UAE. She holds a Master’s degree in Dental Laser and has extensive experience across general, restorative, and cosmetic dental treatments.',image:'assets/doctors/may-profile.webp',experience:['20 years of clinical experience in the UAE','Advanced training in dental laser treatment'],education:[['Bachelor of Dental Surgery','Misr University for Science and Technology'],['Master’s Degree in Dental Laser','RWTH Aachen University, Germany']],expertise:['Tooth extractions','Crowns and fillings','Root canal treatments','Cosmetic dental procedures']},
-  manal:{name:'Dr. Manal Dandan',role:'General Dentist',summary:'Dr. Manal Dandan is a General Dentist with 29 years of experience in the UAE and extensive experience across cosmetic, restorative, and general dental care.',image:'assets/doctors/manal-profile.webp',experience:['29 years of clinical experience in the UAE'],education:[['Bachelor of Dental Surgery','Damascus University']],expertise:['Cosmetic dentistry','Root canal treatments','Crowns and veneers','Fillings and general dental care']},
-  amr:{name:'Dr. Amr Hassoun',role:'Orthodontist',summary:'Dr. Amr Hassoun is an Orthodontist with more than nine years of experience in Syria and the UAE.',image:'assets/doctors/amr-profile.webp',experience:['9+ years of clinical experience','Experience in Syria and the UAE'],education:[['Bachelor in Dental Surgery','Damascus University'],['Master’s Degree in Orthodontics','Damascus University']],expertise:['Orthodontics']}
+  talaat:{name:'Dr. Talaat Al Qadi',role:'General Dentist',summary:'Dr. Talaat Al Qadi is a General Dentist with 31 years of experience across the UAE, Saudi Arabia, and Syria. He has extensive experience across general and restorative dental treatments.',image:'assets/doctors/talaat-portrait.webp',experience:['31 years of clinical experience','Registered in the UAE, Saudi Arabia, and Syria'],education:[['Bachelor in Dentistry','Aleppo University']],expertise:['Tooth extractions','Crowns and fillings','Root canal treatments','General dental care']},
+  ghaeth:{name:'Dr. Gaith Helal',role:'General Dentist',summary:'Dr. Gaith Helal is a General Dentist with five years of experience in Syria and the UAE, with experience across cosmetic, restorative, and general dental care.',image:'assets/doctors/ghaeth-portrait.webp',experience:['5 years of clinical experience','Experience in Syria and the UAE'],education:[['Bachelor of Dental Surgery','Damascus University']],expertise:['Cosmetic dentistry','Fillings','Crowns and bridges','General dental care']},
+  may:{name:'Dr. Mai Abdelraouf',role:'General Dentist',summary:'Dr. Mai Abdelraouf is a General Dentist with 20 years of experience in the UAE. She holds a Master’s degree in Dental Laser and has extensive experience across general, restorative, and cosmetic dental treatments.',image:'assets/doctors/may-portrait.webp',experience:['20 years of clinical experience in the UAE','Advanced training in dental laser treatment'],education:[['Bachelor of Dental Surgery','Misr University for Science and Technology'],['Master’s Degree in Dental Laser','RWTH Aachen University, Germany']],expertise:['Tooth extractions','Crowns and fillings','Root canal treatments','Cosmetic dental procedures']},
+  manal:{name:'Dr. Manal Dandan',role:'General Dentist',summary:'Dr. Manal Dandan is a General Dentist with 29 years of experience in the UAE and extensive experience across cosmetic, restorative, and general dental care.',image:'assets/doctors/manal-portrait.webp',experience:['29 years of clinical experience in the UAE'],education:[['Bachelor of Dental Surgery','Damascus University']],expertise:['Cosmetic dentistry','Root canal treatments','Crowns and veneers','Fillings and general dental care']},
+  amr:{name:'Dr. Amr Hassoun',role:'Orthodontist',summary:'Dr. Amr Hassoun is an Orthodontist with more than nine years of experience in Syria and the UAE.',image:'assets/doctors/amr-portrait.webp',experience:['9+ years of clinical experience','Experience in Syria and the UAE'],education:[['Bachelor in Dental Surgery','Damascus University'],['Master’s Degree in Orthodontics','Damascus University']],expertise:['Orthodontics']}
 };
 const profileName = document.querySelector('#profile-name');
 if (profileName) {
@@ -112,7 +112,13 @@ if (profileName) {
   image.src = profile.image || 'assets/logo-original.png';
   image.alt = profile.image ? profile.name : `Al Manal logo placeholder for ${profile.name}`;
   photo.classList.toggle('is-placeholder', !profile.image);
-  if (profile.image) photo.dataset.doctorClip = doctorProfiles[key] ? key : 'talaat';
+  if (profile.image) {
+    const hoverImage = new Image(800, 1000);
+    hoverImage.className = 'doctor-hover';
+    hoverImage.alt = '';
+    hoverImage.src = profile.image.replace('-portrait', '-hover');
+    photo.append(hoverImage);
+  }
   document.querySelector('#profile-experience').innerHTML = profile.experience.map(item => `<li>${item}</li>`).join('');
   document.querySelector('#profile-education').innerHTML = profile.education.map(([degree,school]) => `<h3>${degree}</h3><p>${school}</p>`).join('');
   document.querySelector('#profile-expertise').innerHTML = profile.expertise.map(item => `<li>${item}</li>`).join('');
@@ -367,36 +373,6 @@ const syncMotionPreference = event => {
 };
 syncMotionPreference(reduceMotion);
 reduceMotion.addEventListener?.('change', syncMotionPreference);
-
-// Doctor photos stay visible until their silent clip is actually playing.
-// Clips load only near the viewport and pause when they leave it.
-const doctorMedia = document.querySelectorAll('[data-doctor-clip]');
-if (doctorMedia.length && 'IntersectionObserver' in window && !navigator.connection?.saveData) {
-  const visibleMedia = new Set();
-  const playClip = media => {
-    let video = media.querySelector('video');
-    if (!video) {
-      video = document.createElement('video');
-      video.muted = video.loop = video.playsInline = true;
-      video.setAttribute('aria-hidden', 'true');
-      video.tabIndex = -1;
-      video.addEventListener('playing', () => media.classList.add('is-playing'));
-      video.src = `assets/doctors/${media.dataset.doctorClip}.mp4`;
-      media.append(video);
-    }
-    video.play().catch(() => {});
-  };
-  const stopClip = media => media.querySelector('video')?.pause();
-  const clipObserver = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
-    if (isIntersecting) visibleMedia.add(target); else visibleMedia.delete(target);
-    if (isIntersecting && !reduceMotion.matches) playClip(target); else stopClip(target);
-  }), { threshold: 0.25 });
-  doctorMedia.forEach(media => clipObserver.observe(media));
-  reduceMotion.addEventListener?.('change', ({ matches }) => {
-    if (matches) doctorMedia.forEach(media => { stopClip(media); media.classList.remove('is-playing'); });
-    else visibleMedia.forEach(playClip);
-  });
-}
 
 if (!reduceMotion.matches) {
   document.body.classList.add('motion-ready');
