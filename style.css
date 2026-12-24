@@ -477,3 +477,10 @@ body form select:not([multiple]):not([size]):disabled {
 
 /* Keep the booking spam trap hidden despite the styled input display rules. */
 .appointment-form input[hidden] { display:none !important; }
+
+/* Doctor portraits with an optional looping clip layered on top. */
+.doctor-media{position:relative;overflow:hidden;isolation:isolate;background:#efeee8}
+.doctor-media:not(.is-placeholder)>img{animation:doctor-zoom 14s ease-in-out infinite alternate}
+.doctor-media>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;transition:opacity .6s ease}
+.doctor-media.is-playing>video{opacity:1}
+@keyframes doctor-zoom{to{transform:scale(1.06)}}

@@ -123,15 +123,17 @@
 .homepage .team .eyebrow { font-size:16px; line-height:24px; padding:6px 12px; box-shadow:0 0 0 3px #fff,0 4px 2px #8c96a940,0 8px 17px #8c96a91a; }
 .homepage .team h2 { font-size:64px; line-height:1.2; color:var(--home-heading); margin:25px 0 0; }
 .homepage .team h2 em { color:var(--brand-accent); font-style:normal; }
-.homepage .home-team-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; max-width:1340px; margin:120px auto 0; }
+.homepage .home-team-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; max-width:1340px; margin:72px auto 0; }
 .homepage .home-team-grid article { border:0; background:none; overflow:visible; border-radius:0; text-align:center; box-shadow:none; }
 .home-doctor-photo { position:relative; height:auto; aspect-ratio:317/226; background:var(--brand-primary); border:1px solid #262626; border-radius:200px 200px 0 0; }
 .homepage .home-team-grid .home-doctor-photo img { position:absolute; bottom:0; left:0; width:100%; height:auto; aspect-ratio:317/299; object-fit:cover; object-position:center; border-radius:0; }
 .homepage .home-team-grid h3 { font-size:24px; line-height:28px; font-weight:600; color:#030303; margin:24px 0 6px; }
 .homepage .home-team-grid p { font-size:18px; line-height:27px; color:#000; margin:0; }
-.homepage .home-team-grid .home-doctor-placeholder { background:#fff; border-color:#e8eaf4; }
+.homepage .home-team-grid .home-doctor-photo.home-doctor-placeholder { background:#fff; border-color:#e8eaf4; }
 .homepage .home-team-grid .home-doctor-placeholder img { height:100%; aspect-ratio:auto; object-fit:contain; padding:30px; }
-.homepage .home-team-grid { row-gap:110px; }
+.homepage .home-team-grid { row-gap:56px; }
+.homepage .home-team-grid .home-doctor-photo { aspect-ratio:4/5; background-color:#efeee8; border-color:#e8eaf4; }
+.homepage .home-team-grid .doctor-media>img { height:100%; aspect-ratio:auto; }
 
 /* Patient experience: single rounded panel, equal image/content columns. */
 .home-experience-panel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); background:var(--brand-primary); border-radius:40px; overflow:hidden; }
@@ -220,7 +222,7 @@
   .homepage .home-values .center-heading h2{font-size:56px}
   .home-concept-grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:400px 280px 280px; margin-top:36px; }
   .home-concept-grid .concept-mastery { grid-column:span 2; grid-row:span 1; }
-  .homepage .home-team-grid { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:110px; margin-top:120px; }
+  .homepage .home-team-grid { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:56px; margin-top:64px; }
   .home-experience-panel { grid-template-columns:1fr; }
   .home-experience-image { min-height:0; height:520px; }
   .home-experience-image img { object-position:center 35%; }
@@ -258,7 +260,7 @@
   .home-concept-grid article { border-radius:22px; }
   .home-concept-grid article>div { left:20px; bottom:20px; }
   .home-concept-grid h3 { font-size:24px; }
-  .homepage .home-team-grid { grid-template-columns:1fr; max-width:360px; margin:110px auto 0; gap:110px; }
+  .homepage .home-team-grid { grid-template-columns:1fr; max-width:360px; margin:48px auto 0; gap:48px; }
   .homepage .home-team-grid h3 { margin-top:24px; }
   .home-experience-panel { border-radius:28px; }
   .home-experience-image { height:400px; }

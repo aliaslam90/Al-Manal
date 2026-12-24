@@ -13,8 +13,8 @@
 .featured-expert p { font-size:18px; line-height:28px; color:#fffc; margin:0; }
 .doctor-tags { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:28px; }
 .doctor-tags span { padding:8px 16px; border-radius:999px; background:#ffffff1a; backdrop-filter:blur(2px); font-size:14px; line-height:20px; font-weight:500; }
-.featured-expert>img { width:100%; height:396px; align-self:center; object-fit:cover; border-radius:12px; }
-.featured-expert.awaiting-photo>img { object-fit:contain; padding:48px; background:#fff; }
+.featured-expert>.doctor-media { width:100%; height:396px; align-self:center; border-radius:12px; }
+.featured-expert>.doctor-media>img { width:100%; height:100%; object-fit:cover; object-position:center 20%; }
 .certification-card { min-width:0; min-height:478px; border:1px solid #ebecff; border-radius:32px; background:#fff; padding:31px; display:flex; flex-direction:column; }
 .certification-card .doctor-label i { background:#f3f4f7; }
 .certification-card .doctor-label span { font:600 14px/20px 'Cormorant Garamond',serif; letter-spacing:.7px; color:#7e7e81; }
@@ -23,12 +23,12 @@
 .certification-card ul { list-style:none; padding:0 10px; margin:auto 0 0; display:flex; flex-direction:column; gap:16px; }
 .certification-card li { display:flex; align-items:center; gap:12px; color:#19093e; font-size:14px; line-height:20px; }
 .certification-card li:before { content:"✓"; width:24px; height:24px; flex-shrink:0; border-radius:50%; background:#eff6ff; color:#0e1792; display:grid; place-items:center; }
-.doctors-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); justify-content:center; gap:24px; max-width:999px; margin:128px auto 0; }
+.doctors-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); justify-content:center; gap:48px 24px; max-width:999px; margin:80px auto 0; }
 .doctors-grid>a { text-align:center; color:inherit; }
-.doctors-grid>a>div { height:226px; border:1px solid #262626; border-radius:200px 200px 0 0; background:var(--brand-primary); display:flex; align-items:flex-end; overflow:visible; }
-.doctors-grid>a img { display:block; width:100%; height:auto; max-height:311px; object-fit:cover; object-position:center bottom; }
+.doctors-grid>a>div { aspect-ratio:4/5; border:1px solid #e8eaf4; border-radius:200px 200px 0 0; background:#efeee8; display:flex; align-items:flex-end; overflow:hidden; }
+.doctors-grid>a img { display:block; width:100%; height:100%; object-fit:cover; }
 .doctors-grid .awaiting-photo>div { align-items:center; justify-content:center; background:#fbf8ef; }
-.doctors-grid .awaiting-photo img { width:58%; max-height:145px; object-fit:contain; }
+.doctors-grid .awaiting-photo img { width:58%; height:auto; max-height:145px; object-fit:contain; }
 .doctors-grid h2 { font-size:24px; line-height:28px; color:#030303; margin:24px 0 6px; }
 .doctors-grid p { font-size:18px; line-height:24px; font-weight:500; color:#999; margin:0; }
 .featured-expert { color:white; }
@@ -57,6 +57,6 @@
 @media(max-width:600px){.doctor-profile-hero{padding:40px 20px}.doctor-profile-photo{height:410px}.doctor-profile-summary{font-size:16px}.profile-details{padding:40px 20px 0}.profile-panel{padding:24px;border-radius:22px}.profile-panel h2{font-size:30px}}
 @media(max-width:1200px) { .featured-expert { padding:24px; grid-template-columns:1.1fr .9fr; } .featured-expert-copy { padding:24px; } .featured-expert h2 { font-size:40px; } .featured-expert p { font-size:16px; line-height:26px; } .certification-card { padding:24px; } }
 @media(max-width:1000px) { .doctors-showcase { padding:32px 28px 96px; } .doctors-top { grid-template-columns:1fr; } .featured-expert { min-height:auto; } .certification-card { min-height:420px; } .doctors-grid { grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:96px; } }
-@media(max-width:760px) { .featured-expert { grid-template-columns:1fr; } .featured-expert>img { grid-row:1; height:420px; } .featured-expert-copy { padding:28px 0 0; } .doctor-tags { margin-top:24px; } .certification-card { min-height:440px; } .doctors-grid { grid-template-columns:1fr; max-width:420px; margin-left:auto; margin-right:auto; gap:48px; } .doctors-grid>a>div { height:320px; overflow:hidden; } .doctors-grid>a img { max-height:none; } }
-@media(max-width:600px) { .doctors-showcase { padding:32px 20px 72px; } .featured-expert,.certification-card { border-radius:24px; padding:24px; } .featured-expert>img { height:330px; } .featured-expert h2 { font-size:38px; line-height:42px; } .featured-expert p { font-size:16px; line-height:26px; } .certification-card { min-height:470px; } .certification-card h2 { margin-left:0; margin-right:0; } .certification-card>p,.certification-card ul { margin-left:0; margin-right:0; padding-left:0; padding-right:0; } .doctors-grid { margin-top:88px; } }
+@media(max-width:760px) { .featured-expert { grid-template-columns:1fr; } .featured-expert>.doctor-media { grid-row:1; height:420px; } .featured-expert-copy { padding:28px 0 0; } .doctor-tags { margin-top:24px; } .certification-card { min-height:440px; } .doctors-grid { grid-template-columns:1fr; max-width:420px; margin-left:auto; margin-right:auto; gap:48px; } .doctors-grid>a img { max-height:none; } }
+@media(max-width:600px) { .doctors-showcase { padding:32px 20px 72px; } .featured-expert,.certification-card { border-radius:24px; padding:24px; } .featured-expert>.doctor-media { height:330px; } .featured-expert h2 { font-size:38px; line-height:42px; } .featured-expert p { font-size:16px; line-height:26px; } .certification-card { min-height:470px; } .certification-card h2 { margin-left:0; margin-right:0; } .certification-card>p,.certification-card ul { margin-left:0; margin-right:0; padding-left:0; padding-right:0; } .doctors-grid { margin-top:88px; } }
 @media(max-width:430px){.doctor-profile-photo{height:350px}.doctor-profile-copy h1{font-size:44px;overflow-wrap:anywhere}.profile-actions{flex-direction:column}.profile-actions .button{width:100%}.profile-panel{padding:22px 20px}.doctors-grid h2{overflow-wrap:anywhere}}
