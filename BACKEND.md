@@ -1,4 +1,33 @@
-# Booking backend (Hostinger shared hosting)
+# Booking backend
+
+The website runs on Vercel. Booking requests are saved by the functions in `api/` to a Postgres database, and reception reviews them at `/admin`. A booking is a request until reception confirms it; no calendar slot is reserved. No email or SMS is sent for new requests.
+
+## Vercel setup
+
+1. In the Vercel project, open **Storage**, create a **Neon** Postgres database in **Frankfurt** (the functions run there too) and connect it to the project. This adds `DATABASE_URL`. Tables are created on first use.
+2. In **Settings > Environment Variables**, add `ADMIN_PASSWORD` for Production (12 characters or more; mark it sensitive). The username is `reception` unless `ADMIN_USER` is set.
+3. Redeploy, because new variables only apply to new deployments.
+4. Send a test booking, find it at `/admin`, then mark it cancelled.
+
+Give preview deployments a separate database, or leave them without one, so test bookings do not mix with real patients.
+
+Patient details are private: set a retention policy, and confirm where patient data may be stored. Functions never log booking contents. Until the variables are set, the form shows an error with the clinic's phone number and `/admin` stays closed.
+
+`.vercelignore` keeps internal files off the public website.
+
+## Tests
+
+`DATABASE_URL=postgres://localhost/al_manal_test npm test` needs a disposable database whose name ends in `_test`; its contents are erased. `node tests/server.js` serves the site and functions locally.
+
+## API
+
+`POST /api/bookings` accepts the JSON body and returns the responses described under "API" below.
+
+---
+
+# Alternative: PHP on Hostinger shared hosting
+
+Not used on Vercel. To use it, change the form address in `script.js` to `/api/bookings.php`.
 
 PHP 8.1+ and PDO MySQL are required. No Node.js server or Composer dependencies are needed. Bookings are requests until reception confirms availability; this does not reserve live calendar slots. Email/SMS notifications are not configured. Reception reviews requests at `/admin/`.
 

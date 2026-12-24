@@ -272,7 +272,7 @@ document.querySelectorAll('.appointment-form').forEach(form => {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
     try {
-      const response = await fetch('api/bookings.php', {
+      const response = await fetch('/api/bookings', {
         method:'POST', headers:{'Content-Type':'application/json'},
         credentials:'same-origin', body:JSON.stringify(data), signal:controller.signal
       });

@@ -1,0 +1,8 @@
+{
+  "name": "al-manal",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": { "test": "node --test tests/booking.test.js" },
+  "dependencies": { "pg": "^8.23.1" }
+}
