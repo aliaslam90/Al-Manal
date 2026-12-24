@@ -285,8 +285,7 @@
 /* Keep faces in frame instead of cropping the video around its centre. */
 .homepage .hero-video-bg { object-position:center top; }
 @media(max-width:1080px) {
-  .homepage .hero.hero-video-section { height:auto; min-height:0; padding-top:calc(56.25vw + 32px); }
-  .homepage .hero-video-bg { height:auto; aspect-ratio:16 / 9; object-fit:contain; object-position:center top; }
-  .homepage .hero-shade { background:linear-gradient(0deg,#090f35 0%,transparent 45%); }
-  .homepage .hero.hero-video-section .hero-copy { margin-bottom:36px; }
+  /* Full-height hero; the position matches the poster to the portrait video. */
+  .homepage .hero-video-bg { object-position:68% top; }
+  .homepage .hero-shade { background:linear-gradient(0deg,rgba(5,9,45,.94) 0%,rgba(5,9,45,.78) 42%,rgba(5,9,45,.2) 68%,transparent 85%); }
 }
