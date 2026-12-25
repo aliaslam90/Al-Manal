@@ -1,0 +1,7 @@
+# Everything Vercel receives can be public, so internal files stay out.
+/backend
+/tests
+/api/bookings.php
+/admin/index.php
+*.md
+.htaccess

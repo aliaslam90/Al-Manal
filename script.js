@@ -86,13 +86,12 @@ document.querySelectorAll('.treatment-categories').forEach(container => {
   container.innerHTML = treatmentCategories.map(([title, items]) => `<section class="treatment-category"><h3>${title}</h3><ul>${items.map(item => `<li>${item}</li>`).join('')}</ul></section>`).join('');
 });
 
-const doctors = [['logo-original.png','Dr. Talaat Al Qadi'],['logo-original.png','Dr. Gaith Helal'],['logo-original.png','Dr. Mai Abdelraouf'],['logo-original.png','Dr. Manal Dandan'],['logo-original.png','Dr. Amr Hassoun'],['logo-original.png','Dr. Ihssan Tayseer'],['logo-original.png','Dr. Claude Istanbouli']];
+const doctors = [['logo-original.png','Dr. Talaat Al Qadi'],['logo-original.png','Dr. Gaith Helal'],['logo-original.png','Dr. Mai Abdelraouf'],['logo-original.png','Dr. Manal Dandan'],['logo-original.png','Dr. Amr Hassoun'],['logo-original.png','Dr. Ihssan Tayseer']];
 const teamGrid = document.querySelector('#team-grid');
 if (teamGrid) teamGrid.innerHTML = doctors.map(d => `<article><img src="assets/${d[0]}" alt="${d[1]}"><h3>${d[1]}</h3></article>`).join('');
 
 const doctorProfiles = {
   ihssan:{name:'Dr. Ihssan Tayseer',role:'G.P. Dentist',summary:'Please contact the clinic for profile details and appointment availability.',image:'assets/doctors/ihssan-portrait.webp',experience:[],education:[],expertise:[]},
-  claude:{name:'Dr. Claude Istanbouli',role:'G.P. Dentist with Implant Privilege',summary:'Please contact the clinic for profile details and appointment availability.',image:null,experience:[],education:[],expertise:[]},
   talaat:{name:'Dr. Talaat Al Qadi',role:'General Dentist',summary:'Dr. Talaat Al Qadi is a General Dentist with 31 years of experience across the UAE, Saudi Arabia, and Syria. He has extensive experience across general and restorative dental treatments.',image:'assets/doctors/talaat-portrait.webp',experience:['31 years of clinical experience','Registered in the UAE, Saudi Arabia, and Syria'],education:[['Bachelor in Dentistry','Aleppo University']],expertise:['Tooth extractions','Crowns and fillings','Root canal treatments','General dental care']},
   ghaeth:{name:'Dr. Gaith Helal',role:'General Dentist',summary:'Dr. Gaith Helal is a General Dentist with five years of experience in Syria and the UAE, with experience across cosmetic, restorative, and general dental care.',image:'assets/doctors/ghaeth-portrait.webp',experience:['5 years of clinical experience','Experience in Syria and the UAE'],education:[['Bachelor of Dental Surgery','Damascus University']],expertise:['Cosmetic dentistry','Fillings','Crowns and bridges','General dental care']},
   may:{name:'Dr. Mai Abdelraouf',role:'General Dentist',summary:'Dr. Mai Abdelraouf is a General Dentist with 20 years of experience in the UAE. She holds a Master’s degree in Dental Laser and has extensive experience across general, restorative, and cosmetic dental treatments.',image:'assets/doctors/may-portrait.webp',experience:['20 years of clinical experience in the UAE','Advanced training in dental laser treatment'],education:[['Bachelor of Dental Surgery','Misr University for Science and Technology'],['Master’s Degree in Dental Laser','RWTH Aachen University, Germany']],expertise:['Tooth extractions','Crowns and fillings','Root canal treatments','Cosmetic dental procedures']},
@@ -272,7 +271,7 @@ document.querySelectorAll('.appointment-form').forEach(form => {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
     try {
-      const response = await fetch('api/bookings.php', {
+      const response = await fetch('/api/bookings', {
         method:'POST', headers:{'Content-Type':'application/json'},
         credentials:'same-origin', body:JSON.stringify(data), signal:controller.signal
       });
