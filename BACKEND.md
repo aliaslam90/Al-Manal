@@ -57,6 +57,6 @@ Run `php tests/validation.php`. API integration tests need a disposable database
 
 `POST /api/bookings.php`, JSON body: `name`, `phone`, `email`, `service`, `doctor`, `date` (YYYY-MM-DD), optional `time` (HH:MM), `notes`, UUID-v4 `request_id`, and optional empty `website` honeypot. All values must be strings. Requests require a matching Origin header. Responses: 201 saved, 200 idempotent replay, 400 malformed, 403 wrong origin, 409 changed payload with reused request ID, 413 oversized, 415 unsupported media, 422 invalid fields, 429 rate limited, 503 unavailable. Success includes a reference and confirmation-pending message.
 
-Preferred date/time is interpreted in Asia/Dubai, within the next year and clinic hours (10:00–22:00). The current website makes all seven doctors selectable for every service; availability and specialty routing require clinic-provided rules. The endpoint enforces the existing service/doctor choices.
+Preferred date/time is interpreted in Asia/Dubai, within the next year and clinic hours (10:00–22:00). The current website makes all six doctors selectable for every service; availability and specialty routing require clinic-provided rules. The endpoint enforces the existing service/doctor choices.
 
 Staff access uses HTTPS Basic authentication, hashed password verification, rate limiting, escaped HTML and session CSRF protection for status updates. Credentials are not included in source control. The first deployment requires configuration and database setup; it fails closed until those are ready.

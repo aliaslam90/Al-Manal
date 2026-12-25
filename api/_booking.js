@@ -2,7 +2,7 @@ import { createHash, createHmac } from 'node:crypto';
 import pg from 'pg';
 
 export const SERVICES = ['Smile Design', 'Veneers', 'Root Canal Treatment', 'Dental Crowns', 'Dental Implants', 'Orthodontics', 'Packages & Offers'];
-export const DOCTORS = ['Dr. Talaat Al Qadi', 'Dr. Gaith Helal', 'Dr. Mai Abdelraouf', 'Dr. Manal Dandan', 'Dr. Amr Hassoun', 'Dr. Ihssan Tayseer', 'Dr. Claude Istanbouli'];
+export const DOCTORS = ['Dr. Talaat Al Qadi', 'Dr. Gaith Helal', 'Dr. Mai Abdelraouf', 'Dr. Manal Dandan', 'Dr. Amr Hassoun', 'Dr. Ihssan Tayseer'];
 export const STATUSES = ['pending', 'contacted', 'confirmed', 'cancelled'];
 
 // One implicit transaction: the lock stops two cold starts creating tables at once.
