@@ -129,8 +129,6 @@
 .homepage .home-team-grid .home-doctor-photo img { position:absolute; bottom:0; left:0; width:100%; height:auto; aspect-ratio:317/299; object-fit:cover; object-position:center; border-radius:0; }
 .homepage .home-team-grid h3 { font-size:24px; line-height:28px; font-weight:600; color:#030303; margin:24px 0 6px; }
 .homepage .home-team-grid p { font-size:18px; line-height:27px; color:#000; margin:0; }
-.homepage .home-team-grid .home-doctor-photo.home-doctor-placeholder { background:#fff; border-color:#e8eaf4; }
-.homepage .home-team-grid .home-doctor-placeholder img { height:100%; aspect-ratio:auto; object-fit:contain; padding:30px; }
 .homepage .home-team-grid { row-gap:56px; }
 .homepage .home-team-grid .home-doctor-photo { aspect-ratio:4/5; background-color:#efeee8; border-color:#e8eaf4; }
 .homepage .home-team-grid .doctor-media>img { height:100%; aspect-ratio:auto; }
@@ -289,3 +287,5 @@
   .homepage .hero-video-bg { object-position:68% top; }
   .homepage .hero-shade { background:linear-gradient(0deg,rgba(5,9,45,.94) 0%,rgba(5,9,45,.78) 42%,rgba(5,9,45,.2) 68%,transparent 85%); }
 }
+/* Six doctors: two even rows, matching the Our Doctors page. */
+@media(min-width:1001px) { .homepage .home-team-grid { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:999px; margin-left:auto; margin-right:auto; } }

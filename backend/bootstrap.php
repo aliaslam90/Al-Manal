@@ -53,7 +53,7 @@ function rate_limit(string $scope, int $limit, int $seconds): bool {
     return $allowed;
 }
 function services(): array { return ['Smile Design', 'Veneers', 'Root Canal Treatment', 'Dental Crowns', 'Dental Implants', 'Orthodontics', 'Packages & Offers']; }
-function doctors(): array { return ['Dr. Talaat Al Qadi', 'Dr. Gaith Helal', 'Dr. Mai Abdelraouf', 'Dr. Manal Dandan', 'Dr. Amr Hassoun', 'Dr. Ihssan Tayseer', 'Dr. Claude Istanbouli']; }
+function doctors(): array { return ['Dr. Talaat Al Qadi', 'Dr. Gaith Helal', 'Dr. Mai Abdelraouf', 'Dr. Manal Dandan', 'Dr. Amr Hassoun', 'Dr. Ihssan Tayseer']; }
 function validate_booking(array $input): array {
     $values = [];
     $errors = [];

@@ -5,3 +5,5 @@
 *.sqlite*
 backend/config.php
 al-manal-config.php
+node_modules/
+.vercel/
