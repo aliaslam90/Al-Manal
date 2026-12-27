@@ -344,7 +344,13 @@ document.querySelectorAll('.socials a').forEach((link, i) => {
   link.innerHTML = figmaIcon(`social-${i + 1}`, 20);
   link.setAttribute('aria-label', ['Instagram', 'Facebook', 'Twitter', 'LinkedIn'][i % 4]);
 });
-const updateHeader = () => header?.classList.toggle('scrolled', window.scrollY > 12);
+// Past 40px the slim menu's lost height is off screen, so it can shrink without a gap.
+const updateHeader = () => {
+  if (!header) return;
+  const distance = document.documentElement.scrollHeight - window.innerHeight;
+  header.classList.toggle('scrolled', window.scrollY > 40);
+  header.style.setProperty('--page-progress', distance > 0 ? Math.min(1, window.scrollY / distance).toFixed(4) : 0);
+};
 updateHeader();
 window.addEventListener('scroll', updateHeader, { passive: true });
 
