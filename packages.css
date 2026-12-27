@@ -23,8 +23,7 @@
 .package-card p { margin:0 0 20px; color:#3f475b; font-size:14px; line-height:1.65; }
 .package-card ul { margin:0 0 28px; padding-left:18px; color:#161827; font-size:14px; line-height:1.65; }
 .package-card li { padding-left:2px; margin:0 0 7px; }
-.packages-page .package-cta { width:100%; min-height:54px; margin-top:auto; border-radius:12px; background:var(--brand-primary); color:#fff; font-size:18px; }
-.packages-page .package-cta:hover { background:var(--brand-primary-deep); }
+.packages-page .package-cta { width:100%; margin-top:auto; }
 
 .packages-payments { padding:100px 0 72px; background:linear-gradient(180deg,#fbfaf2,#fff); }
 .packages-payments .packages-heading { margin-bottom:58px; }

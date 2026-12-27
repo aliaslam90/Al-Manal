@@ -119,7 +119,7 @@ img.figma-icon{display:block;flex:none;object-fit:contain;max-width:none}
 .socials a{width:48px;height:48px;flex:0 0 48px}
 .subscribe button{display:grid;place-items:center;flex-shrink:0}
 .more-trigger .more-chevron{width:14px;height:14px;flex:0 0 14px;object-fit:contain}
-.more-dropdown.open .more-chevron,.more-dropdown.current .more-chevron{filter:brightness(0) invert(1)}
+
 .why-grid .figma-icon{filter:brightness(0) invert(1)}
 .contact-cards article>div,.info-row>div{min-width:0;overflow-wrap:anywhere}
 .specialties{flex-wrap:wrap}
