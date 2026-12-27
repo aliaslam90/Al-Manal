@@ -16,3 +16,16 @@ body .site-header .nav .more-menu a.active:after { display:block; }
 @media(min-width:1081px) and (max-width:1250px) { body .site-header .nav { gap:20px; } }
 @media(max-width:1080px) { body .site-header { height:82px; padding:6px 20px; } }
 @media(max-width:1080px) { body .site-header .logo { width:115px; flex-basis:115px; } body .site-header .logo img { height:72px; } }
+
+/* Buttons, on every page: one pill shape; navy text on gold, white text on navy. */
+body .button { min-height:52px; padding:14px 28px; border-radius:100px; font:500 16px/24px Inter,Arial,sans-serif; }
+body .button-primary { background-color:var(--brand-primary); color:#fff; }
+body .button-gold { background-color:var(--brand-accent); color:var(--brand-primary); }
+body .button-outline { border:1px solid var(--brand-primary); background:transparent; color:var(--brand-primary); }
+body .subscribe button,body.resource-page .category-section button.selected,body .more-dropdown:is(.open,.current) .more-trigger { background-color:var(--brand-accent); color:var(--brand-primary); }
+body .site-footer .subscribe button,body .subscribe button { border-radius:100px; }
+@media(hover:hover) {
+  body .button-primary:hover { background-color:var(--brand-primary-deep); }
+  body .button-gold:hover { background-color:var(--brand-accent-hover); }
+  body .button-outline:hover { background:var(--brand-primary); color:#fff; }
+}

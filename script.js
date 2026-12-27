@@ -337,7 +337,7 @@ document.querySelectorAll('.why-grid i').forEach((icon, i) => {
 });
 document.querySelectorAll('.scroll-cue').forEach(icon => { icon.innerHTML = figmaIcon('arrow', 22); });
 document.querySelectorAll('.subscribe button').forEach(button => {
-  button.innerHTML = figmaIcon('send', 18);
+  button.innerHTML = figmaIcon('send', 18).replace('send.svg', 'send.svg?v=2');
   button.setAttribute('aria-label', 'Subscribe');
 });
 document.querySelectorAll('.socials a').forEach((link, i) => {

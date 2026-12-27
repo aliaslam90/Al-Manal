@@ -169,7 +169,7 @@
 .home-appointment select:invalid { color:#9ca3af; }
 .home-appointment select:disabled { color:#9ca3af; background:#f7f7fa; cursor:not-allowed; }
 .home-appointment textarea { height:82px; resize:vertical; }
-.home-appointment .button { margin-top:6px; min-height:54px; font-size:18px; background:var(--brand-primary); color:#fff; border-radius:12px; }
+.home-appointment .button { margin-top:6px; }
 .home-appointment small { color:#7e7e81; text-align:center; font-size:12px; line-height:16px; }
 
 /* Contact and footer retain shared behavior with reference-specific spacing. */
@@ -213,7 +213,7 @@
   .homepage .site-header { height:82px; }
   .homepage .section { padding:64px 28px; }
   .homepage .about { grid-template-columns:1fr; gap:40px; }
-  .home-about-art { min-height:0; aspect-ratio:5/4; }
+  .home-about-art { min-height:0; aspect-ratio:9/8; }
   .homepage .about-content { padding:0; }
   .homepage .concept .section-heading { grid-template-columns:1fr; gap:24px; }
   .homepage .concept .section-heading>p { white-space:normal; margin:0; }
@@ -293,3 +293,4 @@
 /* The four values run in one row under the photo and text. */
 .homepage .about>.values-grid { grid-column:1/-1; }
 @media(min-width:1001px) { .homepage .about>.values-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media(max-width:600px) { .home-about-art { aspect-ratio:1; } }
