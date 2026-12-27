@@ -17,32 +17,8 @@
   .homepage .header-cta { margin-left:auto; }
 }
 
-/* About: original photo mask, dashed orbit exports and four value cards. */
-.homepage .about { display:grid; grid-template-columns:minmax(0,617fr) minmax(0,679fr); gap:64px; min-height:0; padding-top:70px; padding-bottom:70px; align-items:stretch; }
-/* The panel is as tall as the text beside it. The figure starts below its top edge, or
-   sits on its bottom edge when the panel is taller, so the portrait never floats. */
-.home-about-art { position:relative; min-height:500px; border-radius:32px; background:#fbf8ef; overflow:hidden; container-type:inline-size; }
-.home-about-figure { position:absolute; left:-12.4%; top:max(36px,calc(100% - 114cqw)); width:106%; aspect-ratio:617/676.418; }
-.home-about-figure>img { position:absolute; object-fit:contain; }
-.home-orbit-outer { left:1.587%; top:.857%; width:95.62%; height:87.225%; }
-.home-orbit-inner { left:10.34%; top:9.14%; width:77.47%; height:70.667%; transform:rotate(17.86deg); }
-.home-tooth { width:8.104%; height:7.392%; }
-.home-tooth.tooth-a { left:15%; top:19%; }
-.home-tooth.tooth-b { left:91%; top:40%; }
-.home-tooth.tooth-c { left:87.20%; top:57.36%; }
-.home-tooth.tooth-d { left:70.826%; top:3.252%; }
-.home-tooth.tooth-e { left:80.875%; top:26.83%; width:6.483%; height:5.914%; transform:rotate(15deg); }
-.home-about-portrait { position:absolute; left:11.669%; top:0; width:88.331%; height:100%; transform:scaleX(-1); }
-.home-about-portrait img { width:100%; height:100%; object-fit:contain; object-position:center bottom; }
-.motion-ready .home-about-art.is-visible .home-about-portrait { animation:portrait-breathe 5.5s ease-in-out 1s infinite; }
-.motion-ready .home-about-art.is-visible .home-orbit-outer { animation:orbit-drift 18s linear infinite; }
-.motion-ready .home-about-art.is-visible .home-orbit-inner { animation:orbit-drift-inner 22s linear infinite reverse; }
-.motion-ready .home-about-art.is-visible .home-tooth { animation:tooth-float 4s ease-in-out infinite; }
-.motion-ready .home-about-art.is-visible .home-tooth.tooth-b,.motion-ready .home-about-art.is-visible .home-tooth.tooth-d { animation-delay:-2s; }
-@keyframes portrait-breathe { 0%,100% { transform:scaleX(-1) translateY(0); } 50% { transform:scaleX(-1) translateY(-7px); } }
-@keyframes orbit-drift { to { transform:rotate(360deg); } }
-@keyframes orbit-drift-inner { from { transform:rotate(17.86deg); } to { transform:rotate(377.86deg); } }
-@keyframes tooth-float { 0%,100% { translate:0 0; } 50% { translate:0 -8px; } }
+/* About: one studio portrait beside the story, then four values under a fine rule. */
+.homepage .about { display:grid; grid-template-columns:minmax(0,560fr) minmax(0,720fr); gap:80px; min-height:0; padding-top:70px; padding-bottom:70px; align-items:stretch; }
 .homepage .about-content { padding:16px 0; min-width:0; align-self:center; }
 .homepage .about h2 { margin:20px 0 32px; font-size:64px; line-height:1.2; font-weight:700; color:var(--brand-accent); }
 .homepage .about h2 { font-size:clamp(38px,4vw,58px); line-height:1.08; }
@@ -213,7 +189,6 @@
   .homepage .site-header { height:82px; }
   .homepage .section { padding:64px 28px; }
   .homepage .about { grid-template-columns:1fr; gap:40px; }
-  .home-about-art { min-height:0; aspect-ratio:9/8; }
   .homepage .about-content { padding:0; }
   .homepage .concept .section-heading { grid-template-columns:1fr; gap:24px; }
   .homepage .concept .section-heading>p { white-space:normal; margin:0; }
@@ -290,7 +265,17 @@
 }
 /* Six doctors: two even rows, matching the Our Doctors page. */
 @media(min-width:1001px) { .homepage .home-team-grid { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:999px; margin-left:auto; margin-right:auto; } }
-/* The four values run in one row under the photo and text. */
-.homepage .about>.values-grid { grid-column:1/-1; }
+.about-studio { position:relative; display:block; width:100%; aspect-ratio:3/4; min-height:620px; border-radius:24px; overflow:hidden; background:#efeee8; }
+.about-studio img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top; transition:transform .9s cubic-bezier(.2,.7,.2,1); }
+.about-studio:hover img { transform:scale(1.025); }
+.about-studio span { position:absolute; z-index:1; left:32px; top:28px; color:#5b5b68; font-size:15px; line-height:22px; }
+.about-studio b { display:block; font:600 26px/32px "Cormorant Garamond",serif; color:var(--home-heading); }
+.homepage .about .about-story-text { max-width:600px; margin:0; font-size:17px; line-height:1.75; color:#4a4a57; text-wrap:pretty; }
+.homepage .about .about-story-text p:first-child { font-size:20px; line-height:1.65; color:var(--home-heading); }
+.homepage .about>.values-grid { grid-column:1/-1; gap:32px 40px; padding-top:44px; border-top:1px solid #e3e3ea; }
+.homepage .about>.values-grid article { min-height:0; padding:0; border:0; border-radius:0; background:none; box-shadow:none; transform:none; }
+.homepage .about>.values-grid i { width:auto; height:28px; background:none; place-items:center start; justify-content:start; }
 @media(min-width:1001px) { .homepage .about>.values-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
-@media(max-width:600px) { .home-about-art { aspect-ratio:1; } }
+@media(max-width:1080px) { .about-studio { min-height:0; aspect-ratio:1; } }
+@media(max-width:600px) { .about-studio { aspect-ratio:3/4; } .about-studio span { left:20px; top:18px; font-size:13px; } .about-studio b { font-size:20px; line-height:24px; } .homepage .about .about-story-text { font-size:16px; } .homepage .about .about-story-text p:first-child { font-size:18px; } }
+@media(prefers-reduced-motion:reduce) { .about-studio img { transition:none; } .about-studio:hover img { transform:none; } }
