@@ -18,20 +18,22 @@
 }
 
 /* About: original photo mask, dashed orbit exports and four value cards. */
-.homepage .about { display:grid; grid-template-columns:minmax(0,617fr) minmax(0,679fr); gap:64px; min-height:0; padding-top:70px; padding-bottom:70px; align-items:center; }
-.home-about-art { position:relative; width:100%; aspect-ratio:617/676.418; }
-.home-about-art>img { position:absolute; object-fit:contain; }
+.homepage .about { display:grid; grid-template-columns:minmax(0,617fr) minmax(0,679fr); gap:64px; min-height:0; padding-top:70px; padding-bottom:70px; align-items:stretch; }
+/* The panel is as tall as the text beside it. The figure starts below its top edge, or
+   sits on its bottom edge when the panel is taller, so the portrait never floats. */
+.home-about-art { position:relative; min-height:500px; border-radius:32px; background:#fbf8ef; overflow:hidden; container-type:inline-size; }
+.home-about-figure { position:absolute; left:-12.4%; top:max(36px,calc(100% - 114cqw)); width:106%; aspect-ratio:617/676.418; }
+.home-about-figure>img { position:absolute; object-fit:contain; }
 .home-orbit-outer { left:1.587%; top:.857%; width:95.62%; height:87.225%; }
 .home-orbit-inner { left:10.34%; top:9.14%; width:77.47%; height:70.667%; transform:rotate(17.86deg); }
 .home-tooth { width:8.104%; height:7.392%; }
-.home-tooth.tooth-a { left:11.67%; top:21.14%; }
-.home-tooth.tooth-b { left:0; top:49.08%; }
+.home-tooth.tooth-a { left:15%; top:19%; }
+.home-tooth.tooth-b { left:91%; top:40%; }
 .home-tooth.tooth-c { left:87.20%; top:57.36%; }
 .home-tooth.tooth-d { left:70.826%; top:3.252%; }
 .home-tooth.tooth-e { left:80.875%; top:26.83%; width:6.483%; height:5.914%; transform:rotate(15deg); }
 .home-about-portrait { position:absolute; left:11.669%; top:0; width:88.331%; height:100%; transform:scaleX(-1); }
 .home-about-portrait img { width:100%; height:100%; object-fit:contain; object-position:center bottom; }
-.home-about-portrait:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent,rgba(255,255,255,.7) 105.09%); }
 .motion-ready .home-about-art.is-visible .home-about-portrait { animation:portrait-breathe 5.5s ease-in-out 1s infinite; }
 .motion-ready .home-about-art.is-visible .home-orbit-outer { animation:orbit-drift 18s linear infinite; }
 .motion-ready .home-about-art.is-visible .home-orbit-inner { animation:orbit-drift-inner 22s linear infinite reverse; }
@@ -41,8 +43,7 @@
 @keyframes orbit-drift { to { transform:rotate(360deg); } }
 @keyframes orbit-drift-inner { from { transform:rotate(17.86deg); } to { transform:rotate(377.86deg); } }
 @keyframes tooth-float { 0%,100% { translate:0 0; } 50% { translate:0 -8px; } }
-@media(max-width:760px) { .home-about-art { overflow:hidden; } }
-.homepage .about-content { padding-top:16px; min-width:0; }
+.homepage .about-content { padding:16px 0; min-width:0; align-self:center; }
 .homepage .about h2 { margin:20px 0 32px; font-size:64px; line-height:1.2; font-weight:700; color:var(--brand-accent); }
 .homepage .about h2 { font-size:clamp(38px,4vw,58px); line-height:1.08; }
 .homepage .about-story-text { margin:0 0 32px; font-size:18px; line-height:1.625; color:#000; }
@@ -212,7 +213,7 @@
   .homepage .site-header { height:82px; }
   .homepage .section { padding:64px 28px; }
   .homepage .about { grid-template-columns:1fr; gap:40px; }
-  .home-about-art { max-width:540px; margin:auto; }
+  .home-about-art { min-height:0; aspect-ratio:5/4; }
   .homepage .about-content { padding:0; }
   .homepage .concept .section-heading { grid-template-columns:1fr; gap:24px; }
   .homepage .concept .section-heading>p { white-space:normal; margin:0; }
@@ -289,3 +290,6 @@
 }
 /* Six doctors: two even rows, matching the Our Doctors page. */
 @media(min-width:1001px) { .homepage .home-team-grid { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:999px; margin-left:auto; margin-right:auto; } }
+/* The four values run in one row under the photo and text. */
+.homepage .about>.values-grid { grid-column:1/-1; }
+@media(min-width:1001px) { .homepage .about>.values-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
