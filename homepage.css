@@ -17,7 +17,7 @@
   .homepage .header-cta { margin-left:auto; }
 }
 
-/* About: one studio portrait beside the story, then four values under a fine rule. */
+/* About: one clinic photo beside the story, then four values under a fine rule. */
 .homepage .about { display:grid; grid-template-columns:minmax(0,560fr) minmax(0,720fr); gap:80px; min-height:0; padding-top:70px; padding-bottom:70px; align-items:stretch; }
 .homepage .about-content { padding:16px 0; min-width:0; align-self:center; }
 .homepage .about h2 { margin:20px 0 32px; font-size:64px; line-height:1.2; font-weight:700; color:var(--brand-accent); }
@@ -265,17 +265,46 @@
 }
 /* Six doctors: two even rows, matching the Our Doctors page. */
 @media(min-width:1001px) { .homepage .home-team-grid { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:999px; margin-left:auto; margin-right:auto; } }
-.about-studio { position:relative; display:block; width:100%; aspect-ratio:3/4; min-height:620px; border-radius:24px; overflow:hidden; background:#efeee8; }
-.about-studio img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top; transition:transform .9s cubic-bezier(.2,.7,.2,1); }
-.about-studio:hover img { transform:scale(1.025); }
-.about-studio span { position:absolute; z-index:1; left:32px; top:28px; color:#5b5b68; font-size:15px; line-height:22px; }
-.about-studio b { display:block; font:600 26px/32px "Cormorant Garamond",serif; color:var(--home-heading); }
-.homepage .about .about-story-text { max-width:600px; margin:0; font-size:17px; line-height:1.75; color:#4a4a57; text-wrap:pretty; }
-.homepage .about .about-story-text p:first-child { font-size:20px; line-height:1.65; color:var(--home-heading); }
+.homepage .about .about-story-text { max-width:600px; margin:0; font-size:15px; line-height:1.65; color:#4a4a57; text-wrap:pretty; }
+.homepage .about .about-story-text p:first-child { font-size:16px; line-height:1.65; color:var(--home-heading); }
 .homepage .about>.values-grid { grid-column:1/-1; gap:32px 40px; padding-top:44px; border-top:1px solid #e3e3ea; }
 .homepage .about>.values-grid article { min-height:0; padding:0; border:0; border-radius:0; background:none; box-shadow:none; transform:none; }
 .homepage .about>.values-grid i { width:auto; height:28px; background:none; place-items:center start; justify-content:start; }
 @media(min-width:1001px) { .homepage .about>.values-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
-@media(max-width:1080px) { .about-studio { min-height:0; aspect-ratio:1; } }
-@media(max-width:600px) { .about-studio { aspect-ratio:3/4; } .about-studio span { left:20px; top:18px; font-size:13px; } .about-studio b { font-size:20px; line-height:24px; } .homepage .about .about-story-text { font-size:16px; } .homepage .about .about-story-text p:first-child { font-size:18px; } }
-@media(prefers-reduced-motion:reduce) { .about-studio img { transition:none; } .about-studio:hover img { transform:none; } }
+@media(max-width:600px) { .homepage .about .about-story-text { font-size:16px; } }
+
+/* Compact scale: calmer headings and spacing, with About fitting on one laptop screen. */
+.about-photo { align-self:center; aspect-ratio:1; max-height:420px; width:100%; border-radius:20px; overflow:hidden; background:#eef1f4; }
+.about-photo img { width:100%; height:100%; object-fit:cover; object-position:60% 20%; }
+@media(min-width:1001px) {
+  .homepage .about { grid-template-columns:420px minmax(0,1fr); gap:32px 56px; }
+  .homepage .about h2 { margin:14px 0 18px; font-size:38px; }
+  .homepage .about .about-story-text p { margin-bottom:10px; }
+  .homepage .about>.values-grid { gap:28px; padding-top:28px; }
+  .homepage .about>.values-grid h3 { margin:6px 0 4px; font-size:18px; line-height:24px; }
+  .homepage .about>.values-grid p { font-size:13px; line-height:20px; }
+  /* Every section shares one 1120px column. */
+  .homepage .section,.homepage .home-appointment,.homepage .packages-payments { max-width:none; padding:56px max(40px,calc((100% - 1120px)/2)); }
+  .homepage .packages-payments .packages-container { max-width:1120px; }
+  .homepage .insurance-section { padding-top:48px; padding-bottom:48px; }
+  .homepage .hero.hero-video-section .hero-copy { margin-left:max(40px,calc((100vw - 1120px)/2)); }
+  .homepage .hero.hero-video-section .hero-copy h1 { font-size:60px; line-height:1.05; }
+  .homepage .concept .concept-title,.homepage .home-values .center-heading h2,.homepage .treatments .center-heading h2,.homepage .team h2,.homepage .home-experience h2,.homepage .home-appointment h2,.homepage .contact-copy h2,.homepage .insurance-section h2,.homepage .packages-payments h2 { font-size:40px; line-height:1.12; }
+  .homepage .concept-panel { padding-top:44px; padding-bottom:44px; min-height:0; }
+  .homepage .home-team-grid { max-width:780px; margin-top:36px; row-gap:36px; }
+  .homepage .home-team-grid h3 { margin:16px 0 2px; font-size:20px; line-height:26px; }
+  .homepage .home-team-grid p { font-size:15px; line-height:22px; }
+  .homepage .contact-copy>p,.homepage .home-appointment .appointment-intro>p { font-size:16px; line-height:26px; }
+}
+@media(max-width:1000px) {
+  .homepage .about h2,.homepage .concept .concept-title,.homepage .home-values .center-heading h2,.homepage .treatments .center-heading h2,.homepage .team h2,.homepage .home-experience h2,.homepage .home-appointment h2,.homepage .contact-copy h2,.homepage .insurance-section h2,.homepage .packages-payments h2 { font-size:34px; line-height:1.14; }
+  .homepage .about h2 { margin:14px 0 18px; }
+  .homepage .about .about-story-text { font-size:15px; }
+}
+@media(max-width:600px) { .about-photo { aspect-ratio:5/4; } .homepage .about>.values-grid { gap:22px; padding-top:28px; } .homepage .about>.values-grid h3 { margin:4px 0; } }
+@media(max-width:600px) {
+  .homepage .hero.hero-video-section .hero-copy h1 { font-size:42px; line-height:1.06; }
+  .homepage .home-team-grid { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:none; gap:28px 16px; margin-top:32px; }
+  .homepage .home-team-grid h3 { margin:12px 0 2px; font-size:18px; line-height:22px; }
+  .homepage .home-team-grid p { font-size:14px; line-height:20px; }
+}
