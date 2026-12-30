@@ -213,3 +213,7 @@ body.about-page .metrics-grid small { font-size:14px; line-height:20px; }
   body.resource-page .gallery-section img,body.packages-page .packages-gallery-grid img { height:240px; }
 }
 @media(prefers-reduced-motion:reduce) { body .site-header,body .site-header:after,body .site-header .logo,body .site-header .logo img { transition:none; } }
+
+/* Keep the faces in view when these two photos are cropped. */
+body[class] img[src*="dentist-treatment-room"] { object-position:88% 20%; }
+body[class] img[src*="patient-smiling"] { object-position:52% 0; }
