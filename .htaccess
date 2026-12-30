@@ -1,6 +1,48 @@
 Options -Indexes
-<FilesMatch "^(\.env.*|\.git.*|.*\.sqlite.*|al-manal-config\.php|BACKEND\.md)$">
+<FilesMatch "^(\.ht.*|\.env.*|\.git.*|.*\.sqlite.*|\.user\.ini)$">
     Require all denied
 </FilesMatch>
 
 RedirectMatch 404 /\.git(?:/|$)
+
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+AddType font/woff2 .woff2
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Old bookmark from the previous hosting
+    RewriteRule ^cgi-sys/suspendedpage\.cgi$ https://almanalclinic.ae/ [R=302,L]
+    # One address for everyone: https://almanalclinic.ae (SSL renewal files excepted)
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteCond %{HTTP_HOST} ^www\.almanalclinic\.ae$ [NC]
+    RewriteRule ^(.*)$ https://almanalclinic.ae/$1 [R=301,L]
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteCond %{HTTP_HOST} ^almanalclinic\.ae$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^(.*)$ https://almanalclinic.ae/$1 [R=301,L]
+    # Clean page addresses: /services instead of /services.html (old addresses still work)
+    RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+    RewriteRule ^index\.html$ / [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+[a-z0-9-]+\.html[\s?] [NC]
+    RewriteRule ^([a-z0-9-]+)\.html$ /$1 [R=301,L]
+    RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+    RewriteRule ^([a-z0-9-]+)/$ /$1 [R=301,L]
+    RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+    RewriteRule ^([a-z0-9-]+)$ $1.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set Strict-Transport-Security "max-age=15552000"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    <FilesMatch "\.(css|js|woff2|png|jpg|webp|svg|ico|mp4)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    <FilesMatch "\.(html|xml|txt)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>

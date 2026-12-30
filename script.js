@@ -8,27 +8,22 @@ document.querySelectorAll('body > footer:not(.resource-footer)').forEach(footer 
   footer.innerHTML = `
     <div class="footer-main">
       <div class="footer-brand">
-        <a class="footer-logo" href="index.html" aria-label="Al Manal Dental Centre home">
-          <img src="assets/logo-original.png" alt="Al Manal Dental Centre">
+        <a class="footer-logo" href="/" aria-label="Al Manal Dental Center home">
+          <img src="assets/logo-original.png" alt="Al Manal Dental Center">
         </a>
         <p>Dentistry as Art. Smiles as Identity.<br>Excellence in dental care with artistic<br class="footer-copy-break"> sensitivity and genuine empathy.</p>
-        <div class="socials" aria-label="Social media">
-          <a href="#" aria-label="Instagram"></a>
-          <a href="#" aria-label="Facebook"></a>
-          <a href="#" aria-label="Twitter"></a>
-          <a href="#" aria-label="LinkedIn"></a>
-        </div>
       </div>
       <nav class="footer-navigation" aria-label="Footer navigation">
         <h3>Navigation</h3>
         <div class="footer-links">
-          <a href="index.html">Home</a>
-          <a href="about.html">About Us</a>
-          <a href="index.html#concept">Concept</a>
-          <a href="packages.html">Packages &amp; Offers</a>
-          <a href="services.html">Treatments</a>
-          <a href="doctors.html">Our Artists</a>
-          <a href="contact.html">Contact Us</a>
+          <a href="/">Home</a>
+          <a href="/about">About Us</a>
+          <a href="/#concept">Concept</a>
+          <a href="/packages">Packages &amp; Offers</a>
+          <a href="/services">Treatments</a>
+          <a href="/doctors">Our Artists</a>
+          <a href="/contact">Contact Us</a>
+          <a href="/privacy-policy">Privacy Policy</a>
         </div>
       </nav>
       <div class="footer-subscribe">
@@ -36,7 +31,7 @@ document.querySelectorAll('body > footer:not(.resource-footer)').forEach(footer 
         <p>Receive smile-care tips and clinic news, thoughtfully curated.</p>
         <form class="subscribe">
           <label class="sr-only" for="footer-email">Email address</label>
-          <input id="footer-email" type="email" inputmode="email" autocomplete="email" placeholder="Enter Your Email" required>
+          <input id="footer-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Enter Your Email" required>
           <button type="submit" aria-label="Subscribe"></button>
         </form>
       </div>
@@ -47,7 +42,7 @@ document.querySelectorAll('body > footer:not(.resource-footer)').forEach(footer 
     </div>`;
 });
 const aboutValues = [
-  ['personal-care', 'Personalized Care', 'Every patient is treated as a portrait, not a case, understood before they are treated.'],
+  ['personal-care', 'Personalised Care', 'Every patient is treated as a portrait, not a case, understood before they are treated.'],
   ['artistic', 'Artistic Sensitivity', 'We see each smile as a composition, where clinical precision meets an artist’s instinct for what feels real.'],
   ['calm', 'Calm Environment', 'Our clinic is a living gallery, where light, design, and quiet reassurance replace the fear people expect from a dental visit.'],
   ['technology', 'Modern Technology', 'Refined instruments and digital precision, used not to standardize smiles, but to reveal the one that is truly yours.']
@@ -73,14 +68,14 @@ document.querySelectorAll('[data-treatment]').forEach(link => link.addEventListe
     select.dispatchEvent(new Event('change', { bubbles: true }));
   }
 }));
-if (treatmentGrid) treatmentGrid.innerHTML = treatments.map(t => `<article><img src="assets/${t[0]}" alt="${t[1]}"><div><h3>${t[1]}</h3><p>${t[2]}</p><a href="#contact">Learn More ${figmaIcon('arrow', 17)}</a></div></article>`).join('');
+if (treatmentGrid) treatmentGrid.innerHTML = treatments.map(t => `<article><img src="assets/${t[0]}" alt="${t[1]}"><div><h3>${t[1]}</h3><p>${t[2]}</p><a href="/services" aria-label="Learn more about ${t[1]}">Learn More ${figmaIcon('arrow', 17)}</a></div></article>`).join('');
 
 const treatmentCategories = [
   ['Our Relief & Urgent Care Services', ['Urgent examination and pain management.', 'Toothache / infection treatment', 'Extractions (simple / surgical)', 'Gum pain / abscess management', 'Gentle endodontic care']],
   ['Paediatric Dentistry', ['Gentle Dental Care for Kids', 'Fluoride Treatments', 'Dental Sealants', 'Early Orthodontic Evaluation', 'Oral Hygiene Education']],
   ['Our Protect & Restore Services', ['Fillings & restorations', 'Crowns / bridges', 'Dental Implants', 'Full-Mouth Rehabilitation', 'Dentures', 'Deep cleaning / gum treatment']],
   ['Smile Aesthetics', ['Dental Crowns & Bridges', 'Veneers & Hollywood Smile', 'Teeth Whitening', 'Smile Design', 'Invisalign, Sparks & Smarter Aligners', 'Metal & Ceramic Braces', 'Orthodontic Check-ups', 'Tooth-Coloured Fillings', 'Composite Bonding', 'Retainers & Smile Maintenance']],
-  ['Orthodontist', ['Paediatric Orthodontics', 'Full Spectrum of Orthodontic Treatment Modalities', 'Management of Malocclusions', 'Advanced Biomechanics & TADs']]
+  ['Orthodontics', ['Paediatric Orthodontics', 'Full Spectrum of Orthodontic Treatment Modalities', 'Management of Malocclusions', 'Advanced Biomechanics & TADs']]
 ];
 document.querySelectorAll('.treatment-categories').forEach(container => {
   container.innerHTML = treatmentCategories.map(([title, items]) => `<section class="treatment-category"><h3>${title}</h3><ul>${items.map(item => `<li>${item}</li>`).join('')}</ul></section>`).join('');
@@ -91,7 +86,7 @@ const teamGrid = document.querySelector('#team-grid');
 if (teamGrid) teamGrid.innerHTML = doctors.map(d => `<article><img src="assets/${d[0]}" alt="${d[1]}"><h3>${d[1]}</h3></article>`).join('');
 
 const doctorProfiles = {
-  ihssan:{name:'Dr. Ihssan Tayseer',role:'G.P. Dentist',summary:'Please contact the clinic for profile details and appointment availability.',image:'assets/doctors/ihssan-portrait.webp',experience:[],education:[],expertise:[]},
+  ihssan:{name:'Dr. Ihssan Tayseer',role:'General Dentist',summary:'Please contact the clinic for profile details and appointment availability.',image:'assets/doctors/ihssan-portrait.webp',experience:[],education:[],expertise:[]},
   talaat:{name:'Dr. Talaat Al Qadi',role:'General Dentist',summary:'Dr. Talaat Al Qadi is a General Dentist with 31 years of experience across the UAE, Saudi Arabia, and Syria. He has extensive experience across general and restorative dental treatments.',image:'assets/doctors/talaat-portrait.webp',experience:['31 years of clinical experience','Registered in the UAE, Saudi Arabia, and Syria'],education:[['Bachelor in Dentistry','Aleppo University']],expertise:['Tooth extractions','Crowns and fillings','Root canal treatments','General dental care']},
   ghaeth:{name:'Dr. Gaith Helal',role:'General Dentist',summary:'Dr. Gaith Helal is a General Dentist with five years of experience in Syria and the UAE, with experience across cosmetic, restorative, and general dental care.',image:'assets/doctors/ghaeth-portrait.webp',experience:['5 years of clinical experience','Experience in Syria and the UAE'],education:[['Bachelor of Dental Surgery','Damascus University']],expertise:['Cosmetic dentistry','Fillings','Crowns and bridges','General dental care']},
   may:{name:'Dr. Mai Abdelraouf',role:'General Dentist',summary:'Dr. Mai Abdelraouf is a General Dentist with 20 years of experience in the UAE. She holds a Master’s degree in Dental Laser and has extensive experience across general, restorative, and cosmetic dental treatments.',image:'assets/doctors/may-portrait.webp',experience:['20 years of clinical experience in the UAE','Advanced training in dental laser treatment'],education:[['Bachelor of Dental Surgery','Misr University for Science and Technology'],['Master’s Degree in Dental Laser','RWTH Aachen University, Germany']],expertise:['Tooth extractions','Crowns and fillings','Root canal treatments','Cosmetic dental procedures']},
@@ -102,7 +97,11 @@ const profileName = document.querySelector('#profile-name');
 if (profileName) {
   const key = new URLSearchParams(location.search).get('doctor') || 'talaat';
   const profile = doctorProfiles[key] || doctorProfiles.talaat;
-  document.title = `${profile.name} | Al Manal Dental Center`;
+  document.title = `${profile.name}, ${profile.role} in Abu Dhabi | Al Manal`;
+  const profileUrl = `https://almanalclinic.ae/doctor-profile?doctor=${doctorProfiles[key] ? key : 'talaat'}`;
+  const profileText = `${profile.name}, ${profile.role} at Al Manal Dental Center in Khalifa City, Abu Dhabi. View the profile and request an appointment online.`;
+  document.querySelector('link[rel="canonical"]').href = profileUrl;
+  [['meta[name="description"]', profileText], ['meta[property="og:description"]', profileText], ['meta[property="og:title"]', document.title], ['meta[property="og:url"]', profileUrl]].forEach(([selector, value]) => document.querySelector(selector).setAttribute('content', value));
   profileName.textContent = profile.name;
   document.querySelector('#profile-role').textContent = profile.role;
   document.querySelector('#profile-summary').textContent = profile.summary;
@@ -152,11 +151,11 @@ document.querySelectorAll('.nav').forEach(nav => {
       <span>More</span><img class="more-chevron" src="assets/icons/chevron.svg" width="14" height="14" alt="" aria-hidden="true">
     </button>
     <div class="more-menu" role="menu">
-      <a href="contact.html" role="menuitem">Contact Us</a>
-      <a href="patient-guide.html" role="menuitem">Patient Guide</a>
-      <a href="careers.html" role="menuitem">Careers</a>
-      <a href="faqs.html" role="menuitem">FAQs</a>
-      <a href="privacy-policy.html" role="menuitem">Privacy Policy</a>
+      <a href="/contact" role="menuitem">Contact Us</a>
+      <a href="/patient-guide" role="menuitem">Patient Guide</a>
+      <a href="/careers" role="menuitem">Careers</a>
+      <a href="/faqs" role="menuitem">FAQs</a>
+      <a href="/privacy-policy" role="menuitem">Privacy Policy</a>
     </div>`;
   moreLink.replaceWith(dropdown);
 
@@ -220,20 +219,42 @@ window.addEventListener('resize', () => {
   if (window.innerWidth > 1080) setMenuOpen(false);
 });
 
-document.querySelectorAll('form:not(.appointment-form)').forEach(form => form.addEventListener('submit', e => {
-  e.preventDefault();
+// Careers and newsletter forms show success only after the server has sent the email.
+document.querySelectorAll('.site-footer .subscribe, .career-form').forEach(form => {
+  const careers = form.classList.contains('career-form');
   const button = form.querySelector('button[type="submit"]');
-  if (!button) return;
-  if (form.classList.contains('subscribe')) {
-    button.textContent = '✓';
-    button.setAttribute('aria-label', 'Subscribed');
-  } else {
-    button.textContent = 'Request received ✓';
-  }
-  button.disabled = true;
-}));
+  const label = button.innerHTML;
+  const status = document.createElement('p');
+  status.className = 'form-status';
+  status.setAttribute('role', 'status');
+  if (careers) form.append(status); else form.after(status);
+  const trap = document.createElement('input');
+  trap.name = 'website'; trap.tabIndex = -1; trap.autocomplete = 'off'; trap.hidden = true;
+  form.append(trap);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled || !form.reportValidity()) return;
+    const cv = careers && form.elements.namedItem('cv').files[0];
+    if (cv && cv.size > 5 * 1024 * 1024) { status.textContent = 'Your CV is too large. Please use a file under 5 MB.'; return; }
+    button.disabled = true;
+    if (careers) button.textContent = 'Sending…';
+    status.textContent = '';
+    try {
+      const response = await fetch(careers ? '/api/careers.php' : '/api/subscribe.php', { method: 'POST', body: new FormData(form) });
+      const result = await response.json();
+      if (!response.ok) throw new Error(Object.values(result.errors || {}).join(' ') || result.message);
+      status.textContent = careers ? `Application ${result.reference} sent. Thank you, our team will review it.` : 'Thank you for subscribing.';
+      form.reset();
+    } catch (error) {
+      status.textContent = error instanceof TypeError || error instanceof SyntaxError ? 'We could not send this. Please try again or call +971 2 556 9213.' : error.message;
+    } finally {
+      button.disabled = false;
+      if (careers) button.innerHTML = label;
+    }
+  });
+});
 
-// Booking requests are acknowledged only after durable server storage.
+// Booking requests are acknowledged only after the server has sent the email.
 document.querySelectorAll('.appointment-form').forEach(form => {
   const button = form.querySelector('button[type="submit"]');
   const status = document.createElement('p');
@@ -249,20 +270,12 @@ document.querySelectorAll('.appointment-form').forEach(form => {
   date.min = today;
   const time = form.querySelector('[name="time"]');
   time.min = '10:00'; time.max = '22:00';
-  let requestId = null;
-  let submittedPayload = null;
   let pending = false;
   form.addEventListener('input', event => { event.target.removeAttribute('aria-invalid'); });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (pending || !form.reportValidity()) return;
-    const data = Object.fromEntries(new FormData(form));
-    const payload = JSON.stringify(data);
-    if (payload !== submittedPayload) {
-      requestId = crypto.randomUUID();
-      submittedPayload = payload;
-    }
-    data.request_id = requestId;
+    const data = new FormData(form);
     pending = true;
     button.disabled = true;
     button.textContent = 'Sending request…';
@@ -271,9 +284,8 @@ document.querySelectorAll('.appointment-form').forEach(form => {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
     try {
-      const response = await fetch('/api/bookings', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        credentials:'same-origin', body:JSON.stringify(data), signal:controller.signal
+      const response = await fetch('/api/booking.php', {
+        method:'POST', body:data, signal:controller.signal
       });
       const result = await response.json();
       if (!response.ok) {
@@ -288,7 +300,6 @@ document.querySelectorAll('.appointment-form').forEach(form => {
       status.className = 'booking-status success';
       form.reset();
       form.querySelector('[name="service"]').dispatchEvent(new Event('change'));
-      requestId = null; submittedPayload = null;
       button.textContent = 'Send another request';
     } catch (error) {
       status.className = 'booking-status error';
@@ -309,6 +320,18 @@ document.querySelectorAll('.faq-question').forEach(button => button.addEventList
   const open = item.classList.toggle('open');
   button.setAttribute('aria-expanded', String(open));
 }));
+
+// FAQ categories: show one group at a time.
+const faqGroups = [...document.querySelectorAll('.faq-group')];
+const faqButtons = [...document.querySelectorAll('.category-section button')];
+const showFaqGroup = index => {
+  faqGroups.forEach((group, i) => { group.hidden = i !== index; });
+  faqButtons.forEach((button, i) => { button.classList.toggle('selected', i === index); button.setAttribute('aria-pressed', String(i === index)); });
+};
+if (faqGroups.length) {
+  faqButtons.forEach((button, i) => button.addEventListener('click', () => showFaqGroup(i)));
+  showFaqGroup(0);
+}
 
 // Shared visual polish and motion, with accessibility-safe fallbacks.
 const header = document.querySelector('.site-header');
@@ -340,10 +363,6 @@ document.querySelectorAll('.subscribe button').forEach(button => {
   button.innerHTML = figmaIcon('send', 18).replace('send.svg', 'send.svg?v=2');
   button.setAttribute('aria-label', 'Subscribe');
 });
-document.querySelectorAll('.socials a').forEach((link, i) => {
-  link.innerHTML = figmaIcon(`social-${i + 1}`, 20);
-  link.setAttribute('aria-label', ['Instagram', 'Facebook', 'Twitter', 'LinkedIn'][i % 4]);
-});
 // Past 40px the slim menu's lost height is off screen, so it can shrink without a gap.
 const updateHeader = () => {
   if (!header) return;
@@ -354,7 +373,7 @@ const updateHeader = () => {
 updateHeader();
 window.addEventListener('scroll', updateHeader, { passive: true });
 
-const currentPage = location.pathname.split('/').pop() || 'index.html';
+const currentPage = location.pathname.replace(/(index)?\.html$/, '') || '/';
 document.querySelectorAll('.nav a').forEach(link => {
   const href = link.getAttribute('href')?.split('#')[0];
   if (href && href === currentPage) link.classList.add('active');
@@ -370,7 +389,32 @@ document.querySelectorAll('.insurance-track').forEach(track => {
   });
   track.classList.add('is-ready');
 });
+// Pause buttons for the background video and the moving insurance logos.
+const motionLabel = (button, playing, what) => {
+  button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${what}`);
+  button.classList.toggle('is-paused', !playing);
+};
+document.querySelectorAll('.insurance-logos').forEach(strip => {
+  strip.tabIndex = 0;
+  strip.setAttribute('role', 'group');
+  const track = strip.querySelector('.insurance-track');
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'motion-toggle insurance-motion';
+  motionLabel(button, true, 'moving logos');
+  button.addEventListener('click', () => motionLabel(button, !track.classList.toggle('is-paused'), 'moving logos'));
+  strip.after(button);
+});
 const heroVideo = document.querySelector('.hero-video');
+const heroMotion = document.querySelector('.hero-motion');
+if (heroVideo && heroMotion) {
+  heroMotion.hidden = false;
+  const sync = () => motionLabel(heroMotion, !heroVideo.paused, 'background video');
+  heroVideo.addEventListener('play', sync);
+  heroVideo.addEventListener('pause', sync);
+  heroMotion.addEventListener('click', () => { if (heroVideo.paused) heroVideo.play().catch(() => {}); else heroVideo.pause(); });
+  sync();
+}
 const syncMotionPreference = event => {
   if (!heroVideo) return;
   if (event.matches) heroVideo.pause();

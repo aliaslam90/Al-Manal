@@ -1,7 +1,5 @@
-# Everything Vercel receives can be public, so internal files stay out.
+# Vercel shows a preview of the pages only. The forms are PHP and run on the live hosting.
 /backend
-/tests
-/api/bookings.php
-/admin/index.php
+/api
 *.md
 .htaccess

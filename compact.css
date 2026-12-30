@@ -1,3 +1,5 @@
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600 700;font-display:swap;src:url(assets/fonts/cormorant-garamond.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:300 700;font-display:swap;src:url(assets/fonts/inter.woff2) format('woff2')}
 /* Loaded last on every page: the menu that follows the scroll, and one compact scale. */
 
 /* `hidden` turned body into its own scroll box, which stopped the sticky menu from sticking. */
@@ -217,3 +219,27 @@ body.about-page .metrics-grid small { font-size:14px; line-height:20px; }
 /* Keep the faces in view when these two photos are cropped. */
 body[class] img[src*="dentist-treatment-room"] { object-position:88% 20%; }
 body[class] img[src*="patient-smiling"] { object-position:52% 0; }
+
+/* Readable text colours, real image proportions and pause buttons. */
+body .doctors-grid p,body .home-team-grid p,body .appointment-form small,body .career-form small,body .services-trust .support-label span { color:#5f6373; }
+body .appointment-form small a,body .career-form small a,body .apply-section .career-form small a { color:var(--brand-primary); text-decoration:underline; }
+body.about-page .about-values-heading .eyebrow { color:#7d6415; }
+body.homepage :is(.about h2,.treatments .center-heading h2,.team h2 em) { color:#94751a; }
+body .mini-pill { color:var(--brand-primary); }
+body .services-cards article:nth-child(5) .service-photo>img { position:static; height:100%; object-fit:cover; }
+body .about-commitment h2 { margin:0 0 4px; font-size:18px; line-height:28px; font-weight:600; }
+body .more-trigger:focus-visible { outline:3px solid var(--brand-accent); outline-offset:2px; }
+body .breadcrumb a:hover,body .contact-cards a:hover { text-decoration:underline; }
+body .faq-group[hidden] { display:none; }
+body .faq-group>h2 { width:100%; max-width:860px; margin:0 auto 34px; text-align:center; color:var(--brand-primary); font-size:38px; }
+.motion-toggle { display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid rgba(255,255,255,.55); border-radius:50%; background:rgba(5,9,45,.55); cursor:pointer; }
+.motion-toggle[hidden] { display:none; }
+.motion-toggle:before { content:""; width:12px; height:14px; border:solid #fff; border-width:0 4px; }
+.motion-toggle.is-paused:before { width:0; height:0; margin-left:3px; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; }
+.hero-motion { position:absolute; right:24px; bottom:24px; z-index:3; }
+.insurance-motion { margin:20px auto 0; }
+.insurance-track.is-paused { animation-play-state:paused!important; }
+@media(prefers-reduced-motion:reduce) { .insurance-motion { display:none; } }
+@media(max-width:600px) { body .faq-group>h2 { font-size:32px; } .hero-motion { right:16px; bottom:16px; } }
+body.homepage .contact-section .contact-cards article div span,body.contact-view .contact-request .appointment-form small { color:#5f6373; }
+body .site-footer .footer-links a,body .breadcrumb a,body .treatment-grid a { display:inline-flex; align-items:center; min-height:24px; }
